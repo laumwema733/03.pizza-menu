@@ -67,10 +67,36 @@ function Header() {
   );
 }
 function Menu() {
+  const pizzas = pizzaData;
+  const numPizzas = pizzas.length;
   return (
     <main className="menu">
       <h2>Our menu</h2>
-      <Pizza
+
+      {numPizzas > 0 ? (
+        <>
+          <p>
+            Authentic Italian cuisine. 6 creative dishes to choose from. All
+            from stone oven, all organic , all delicious
+          </p>
+
+          <ul className="pizzas">
+            {pizzas.map((pizza) => (
+              // <Pizza
+              //   name={pizza.name}
+              //   ingredients={pizza.ingredients}
+              //   photoName={pizza.photoName}
+              //   price={pizza.price}
+              // />
+
+              <Pizza pizzaObj={pizza} key={pizza.name} />
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p>We are still working on our menu. Please come back later :)</p>
+      )}
+      {/* <Pizza
         name="Pizza Spinaci"
         ingredients="Tomato, mozarella, spinach, and ricotta cheese"
         photoName="pizzas/spinaci.jpg"
@@ -81,21 +107,24 @@ function Menu() {
         ingredients="Tomato, mozarella, mushrooms, and onion"
         price={13}
         photoName="pizzas/funghi.jpg"
-      />
+      /> */}
     </main>
   );
 }
-function Pizza(props) {
-  console.log(props);
+function Pizza({ pizzaObj }) {
+  console.log(pizzaObj);
+
+  // if (pizzaObj.soldOut) return null;
+
   return (
-    <div className='pizza'>
-      <img src={props.photoName} alt={props.name} />
+    <li className={pizzaObj.soldOut ? 'pizza sold-out' : 'pizza'}>
+      <img src={pizzaObj.photoName} alt={pizzaObj.name} />
       <div>
-        <h3>{props.name}</h3>
-        <p>{props.ingredients}</p>
-        <span>{props.price}</span>
+        <h3>{pizzaObj.name}</h3>
+        <p>{pizzaObj.ingredients}</p>
+        <span>{pizzaObj.soldOut ? 'SOLD OUT' : pizzaObj.price}</span>
       </div>
-    </div>
+    </li>
   );
 }
 function Footer() {
@@ -112,11 +141,29 @@ function Footer() {
 
   return (
     <footer className="footer">
-      {new Date().toLocaleTimeString()}{' '}
-      {isOpen ? "We're currently open" : "We're currently closed"}
+      {/* {new Date().toLocaleTimeString()}{' '} */}
+      {isOpen ? (
+        <Order closeHour={closeHour} openHour={openHour} />
+      ) : (
+        <p>
+          We're happy to welcome you between {openHour}:00 and {closeHour}:00
+        </p>
+      )}
     </footer>
   );
   //   return React.createElement('footer', null, 'We are currently open');
+}
+
+function Order({ closeHour, openHour }) {
+  return (
+    <div className="order">
+      <p>
+        We're open from {openHour}:00 until {closeHour}:00. come visit us pr
+        order online
+      </p>
+      <button className="btn">Order</button>
+    </div>
+  );
 }
 
 //React v18
@@ -130,5 +177,3 @@ root.render(
 
 //React before 18
 // React.render(<App/>,document.getElementById('root'))
-
-
